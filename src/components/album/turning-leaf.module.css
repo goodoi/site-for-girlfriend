@@ -1,0 +1,73 @@
+.leaf { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    --turn: 580ms ease-in-out;
+    --surface: linear-gradient(#fff8eac9,#fff1d9bb), var(--fiber);
+    display: block; position: absolute; inset: 0;
+    z-index: 3; max-height: 120svh;
+    pointer-events: none; overflow: clip;
+    perspective: 2200px; perspective-origin: left center;
+  }
+
+  /* Uma folha de seda acompanha a capa, com um pequeno atraso. */
+  .leaf[data-guard="true"] {
+    --turn: 800ms ease-in-out 410ms var(--play) backwards;
+    --surface: linear-gradient(#fffaefbb,#fff4e1a3), var(--fiber);
+    z-index: 1; max-height: none; opacity: .68;
+  }
+  :global(main):has(:focus-visible) .leaf { visibility: hidden; }
+
+  .leaf::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, #372716bb, #28180861 66%, #2513096b 80%, transparent);
+    opacity: 0; transform-origin: left;
+    animation: shadow var(--turn);
+  }
+
+  .strip {
+    position: absolute; top: 0; left: 100%; width: 100%; height: 100%;
+    transform-origin: left center; transform-style: preserve-3d;
+    animation: flexPaper var(--turn);
+  }
+  .leaf > .strip {
+    left: 0; width: 10%;
+    transform: rotateY(-102deg);
+    animation-name: turn;
+  }
+  .strip::before {
+    content: ""; position: absolute; inset: 0 -1px 0 0;
+    background:
+      linear-gradient(90deg, #74532c45, transparent 12%, #975a2116 53%, #fffce59c 82%, #91663650 100%),
+      var(--surface);
+    background-size: 1000% 100%, 100% 100%, 440px 440px;
+    background-position-x: inherit;
+  }
+  .strip:empty::before {
+    border-right: 1px solid #aa8b63;
+    box-shadow: 3px 0 4px #422c1524;
+  }
+  .leaf[data-guard="false"] .strip::after {
+    content: ""; position: absolute; inset: 0 -1px 0 0;
+    background: repeating-linear-gradient(transparent 0 27px, #71899633 27px 28px);
+  }
+}
+@media (min-width: 640px) {
+  .leaf[data-guard="true"] { --turn: 800ms ease-in-out 300ms var(--play) backwards; }
+}
+
+/* A borda livre se levanta primeiro. A lombada alcança o movimento depois. */
+@keyframes turn {
+  from { transform: rotateY(0) skewY(0); }
+  to { transform: rotateY(-102deg) skewY(-2deg); }
+}
+@keyframes flexPaper {
+  from { transform: rotateY(0); }
+  48% { transform: rotateY(-3.8deg); }
+  to { transform: rotateY(0); }
+}
+@keyframes shadow {
+  0% { transform: scaleX(1); opacity: .3; }
+  32% { transform: scaleX(.98); opacity: .66; }
+  100% { transform: scaleX(.08); opacity: 0; }
+}

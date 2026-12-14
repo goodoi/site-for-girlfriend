@@ -1,0 +1,229 @@
+.notebook, .year {
+  --pencil: #564f46;
+  --inset: clamp(19px, 4.2vw, 58px);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  color: var(--navy);
+  background: var(--ivory);
+  box-shadow: var(--paper-shadow);
+}
+.notebook h1, .year h1, .anniversary h2 {
+  margin: 0;
+  font: 500 clamp(2.8rem, 6vw, 5.4rem)/.95 var(--serif);
+  letter-spacing: -.048em;
+}
+.turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #d3c9b9;
+  padding-block: 8px;
+}
+.turn a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wine);
+  text-decoration: none;
+  font-size: .9rem;
+}
+.turn a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.poem { position: relative; margin: 0; min-width: 0; }
+.poem figcaption {
+  color: var(--wine);
+  font: 600 clamp(1.3rem, 2.5vw, 1.8rem)/1.1 var(--serif);
+}
+.poem blockquote {
+  white-space: pre-line;
+  margin: 9px 0 0;
+  font: 400 clamp(1.34rem, 2.3vw, 1.75rem)/1.22 var(--script);
+  overflow-wrap: break-word;
+}
+
+/* O prólogo segue a margem perfurada de uma folha de fichário. */
+.notebook {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: "head sketch" "opening opening" "body body" "foot foot";
+  align-items: center;
+  padding: clamp(26px, 4vw, 54px) var(--inset) 0 calc(var(--inset) + 12px);
+  border-inline-start: 4px solid #293e51;
+  background: linear-gradient(90deg, transparent 14px, #a24c562a 14px 15px, transparent 15px),
+    repeating-linear-gradient(0deg, transparent 0 27px, #71899635 27px 28px), var(--ivory);
+}
+.binding {
+  position: absolute; inset: 15px auto 18px -15px; width: 28px; pointer-events: none;
+  background: var(--rings);
+}
+.prologueHead { grid-area: head; z-index: 1; }
+.handLabel, .yearTab, .anniversaryDate {
+  margin: 0 0 6px;
+  color: var(--wine);
+  font: 400 clamp(1.35rem, 2.3vw, 1.7rem)/1.15 var(--script);
+}
+.prologueHead h1 { font-size: clamp(2.45rem, 7.6vw, 5.15rem); }
+.lab { display: contents; }
+.lab > div:last-child { grid-area: opening; }
+.sketchLeaf {
+  grid-area: sketch; position: relative;
+  padding: 11% 4% 7%;
+  transform: rotate(4deg);
+  background-color: #dfe7e8;
+  background-image: linear-gradient(#789bb43a 1px, transparent 1px), linear-gradient(90deg, #789bb43a 1px, transparent 1px);
+  background-size: 12px 12px;
+  box-shadow: var(--paper-shadow);
+}
+.sketchLeaf::before, .foldedLeaf::before, .schoolCollage > .mount:first-child::after {
+  content: ""; position: absolute; pointer-events: none; left: 29%; top: -5px; width: 41%; height: 15px;
+  background: var(--gingham); opacity: .86; transform: rotate(-5deg);
+  clip-path: polygon(2% 3%,98% 0,100% 24%,97% 45%,100% 78%,98% 100%,1% 95%,3% 68%,0 48%,3% 27%);
+}
+.sketchLeaf img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.story h2 { margin: 0 0 6px; font: 500 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 var(--serif); }
+.story p, .yearIntro {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--pencil);
+  font: 400 clamp(.97rem, 1.45vw, 1.06rem)/1.65 var(--sans);
+}
+.lab .story { margin-top: 25px; }
+.notebookBody { grid-area: body; padding-block: 8px 32px; }
+.lightNote {
+  position: relative; display: grid; grid-template-columns: 31px minmax(0,1fr); gap: 9px;
+  width: fit-content; max-width: 520px; margin: 15px 0 27px auto; padding: 13px 16px;
+  background: var(--sky-paper); border-left: 2px solid #7896ab; transform: rotate(-.7deg);
+  box-shadow: var(--paper-shadow);
+}
+.bulb { width: 100%; height: auto; color: #4b677c; transform: rotate(-13deg); }
+.lightNote .story h2 { font: 400 1.6rem/1.1 var(--script); }
+.lightNote .story p { font-size: .94rem; }
+.question {
+  margin: 12px 0 20px; color: var(--wine); font: 400 clamp(1.92rem, 4vw, 3rem)/1.1 var(--script);
+}
+.foldedLeaf {
+  position: relative; width: fit-content; max-width: 100%;
+  margin: 30px auto 0; padding: 18px clamp(14px, 3.5vw, 38px) 22px;
+  transform: rotate(-1deg); box-shadow: var(--paper-shadow);
+  background: linear-gradient(106deg, transparent 58%, #ad9b7e20 60%, #fff9eb70 60.5%, transparent 66%), var(--vellum);
+}
+.foldedLeaf blockquote { font-size: clamp(1.2rem, 4.3cqi, 1.54rem); }
+.foldedLeaf::before { width: 51px; height: 16px; left: auto; right: 9%; background: #8c3243ce; transform: rotate(7deg); }
+.notebook .turn { grid-area: foot; }
+
+/* Em 2024 as fotos começam soltas; a última ocupa uma folha azul própria. */
+.year { border-top: 5px solid #293e51; }
+.yearHead::after {
+  content: ""; position: absolute; top: -10px; right: 4%; width: clamp(64px, 15%, 118px);
+  aspect-ratio: 1; background: url("/arte/laco-de-seda.webp") center / contain no-repeat;
+  transform: rotate(12deg); pointer-events: none;
+}
+.yearHead { position: relative; padding: clamp(25px, 4vw, 54px) var(--inset) 0; }
+.yearTab {
+  display: inline-block; margin-bottom: 13px; padding: 1px 17px 3px 14px;
+  color: #fffaf1; background: linear-gradient(#682531e6,#732b38e8), var(--fiber); transform: rotate(-3deg);
+  clip-path: polygon(0 5%,100% 0,97% 88%,0 100%);
+}
+.yearIntro { margin-top: 16px; }
+.schoolCollage {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center; gap: clamp(20px,3vw,40px) 10px;
+  margin: 24px var(--inset) 29px; padding-block: 7px 2px;
+}
+.schoolCollage::before {
+  content: ""; position: absolute; inset: -9px -3%; z-index: -1;
+  grid-column: 1 / -1; grid-row: 3 / 4;
+  background: var(--sky-paper); transform: rotate(-2deg); clip-path: var(--torn);
+}
+.mount { position: relative; min-width: 0; }
+.mount :global(.polaroid) {
+  width: 100%; max-width: none; margin: 0;
+  padding: 6px 6px 21px; background: var(--ivory);
+  box-shadow: var(--paper-shadow); transform: rotate(-2.3deg);
+}
+.mount button {
+  display: block; position: relative; width: 100%; padding: 0; border: 0;
+  background: transparent; color: var(--navy); cursor: zoom-in;
+}
+.mount button:active { transform: scale(.99); }
+.mount :global(.enlarge-mark) { position: absolute; bottom: -18px; right: 0; display: inline-flex; }
+.schoolCollage > .mount:first-child { grid-column: 1 / -1; width: 92%; margin-inline: auto; }
+.schoolCollage > .mount:first-child::after { background: var(--gingham); transform: rotate(-7deg); }
+.schoolCollage > .poem:nth-child(2) { grid-column: 1 / -1; padding: 0 7%; }
+.schoolCollage > .mount:nth-child(3) { align-self: start; transform: rotate(1deg); }
+.schoolCollage > .mount:nth-child(4) { margin-top: 16%; }
+.schoolCollage > .mount:nth-child(4) :global(.polaroid) { transform: rotate(3deg); }
+.schoolCollage > .poem:nth-child(5) {
+  grid-column: 1 / -1; justify-self: center; padding: 13px 14px 15px 20px;
+  background: repeating-linear-gradient(transparent 0 24px, #819ba534 24px 25px), var(--vellum);
+  box-shadow: var(--paper-shadow); border-left: 1px solid #c8a6a1; transform: rotate(.8deg);
+}
+.hearts { position: absolute; width: 37px; height: 30px; bottom: 0; right: 0; color: var(--wine); pointer-events: none; }
+.anniversary {
+  position: relative; margin: 0 clamp(5px,1.4vw,16px); padding: clamp(22px,4vw,46px) clamp(12px,3vw,40px) clamp(23px,4vw,40px);
+  background: linear-gradient(108deg,#eff2eeaa 2%,transparent 42%), var(--sky-paper);
+  box-shadow: 0 3px 4px #62788920; border-block: 1px solid #a8bdc65c;
+}
+.anniversary::before {
+  content: ""; position: absolute; top: -6px; right: 5%;
+  width: clamp(56px, 12%, 100px); height: 15px; transform: rotate(5deg);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, #526c8080 4px 8px),
+    repeating-linear-gradient(0deg, #e2eaf1 0 4px, #8faac0 4px 8px);
+  clip-path: polygon(0 3%,100% 0,98% 24%,100% 48%,97% 74%,99% 94%,0 100%,2% 72%,0 50%,2% 24%);
+}
+.anniversaryDate { font-size: clamp(1.18rem,2vw,1.5rem); }
+.anniversary h2 { font-size: clamp(2.2rem,4.7vw,3.8rem); }
+.anniversarySpread { position: relative; display: grid; gap: 19px; align-items: center; padding-top: 24px; }
+.anniversarySpread > .mount { width: 82%; max-width: 375px; margin-inline: auto; }
+.anniversarySpread :global(.polaroid) { padding: 9px 9px 24px; transform: rotate(-1.3deg); }
+.anniversarySpread .mount::before, .anniversarySpread .mount::after {
+  content: ""; position: absolute; z-index: 1; width: 23px; height: 23px; pointer-events:none;
+  background: linear-gradient(132deg,#546c7f 45%,#899ca4 50%,transparent 51%);
+}
+.anniversarySpread .mount::before { top: 0; left: -3px; }
+.anniversarySpread .mount::after { bottom: 1px; right: -3px; transform: rotate(180deg); }
+.anniversarySpread > .poem { justify-self: center; }
+.sprig {
+  position: absolute; width: clamp(52px,12vw,104px); height: auto;
+  right: -2%; top: 6%; transform: rotate(13deg); pointer-events: none;
+}
+.year > .turn { margin: 17px var(--inset) 0; }
+.kiss { grid-column: 1 / -1; max-width: 42ch; margin-block: 10px 24px; }
+.giftNote { width: min(91%, 340px); margin-inline: auto; }
+
+@media (min-width: 600px) {
+  .notebook { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); grid-template-areas: "head sketch" "opening sketch" "body body" "foot foot"; column-gap: 25px; }
+  .sketchLeaf { margin-right: 4px; }
+  .lightNote { max-width: 72%; margin-block: 30px; }
+  .foldedLeaf { padding-inline: 20px; margin-inline: auto 4%; }
+  .schoolCollage::before { grid-row: 2 / 3; inset: -15px -4%; }
+  .schoolCollage { column-gap: clamp(18px,3vw,36px); margin-block: 30px 45px; }
+  .schoolCollage > .mount:first-child { grid-column: 1; width: 100%; }
+  .schoolCollage > .poem:nth-child(2) { grid-column: 2; padding: 0; }
+  .schoolCollage > .mount:nth-child(3), .schoolCollage > .mount:nth-child(4) { width: min(83%,248px); justify-self: center; }
+  .schoolCollage > .mount:nth-child(4) { margin-top: 6%; }
+  .schoolCollage > .poem:nth-child(5) { padding-inline: 30px; }
+  .hearts { right: 16%; bottom: 7px; width: 50px; }
+  .anniversarySpread { grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); column-gap: 25px; }
+  .anniversarySpread > .mount { width: 97%; }
+  .anniversarySpread:has(.giftNote) > .mount { grid-row: 1 / 3; }
+  .giftNote { align-self: end; width: 100%; }
+  .anniversarySpread:has(.giftNote) > .poem { align-self: start; }
+  .sprig { right: 0; top: auto; bottom: 1%; }
+}
+@container (min-width: 635px) {
+  .notebookBody { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); column-gap: 24px; }
+  .lightNote { grid-column: 1 / -1; }
+  .corridor { grid-column: 1; align-self: end; }
+  .question { grid-column: 1; align-self: start; }
+  .foldedLeaf { grid-column: 2; grid-row: 2 / 4; align-self: center; justify-self: end; margin: 0; }
+  .notebookBody:has(.kiss) > .foldedLeaf { grid-row: 3 / 5; }
+}
+@media (max-width: 380px) {
+  .notebook { padding-left: 25px; column-gap: 8px; }
+  .prologueHead h1 { font-size: min(2.15rem, 9.5vw); }
+  .hearts { bottom: -8px; right: -7px; width: 27px; }
+  .foldedLeaf { padding-inline: 10px; }
+}

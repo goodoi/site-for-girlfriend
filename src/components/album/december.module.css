@@ -1,0 +1,111 @@
+.december {
+  --ink: var(--navy);
+  --pencil: #625749;
+  --fold: 0 3px 5px #4c372317, 0 14px 20px -15px #4c372346;
+  position: relative;
+  isolation: isolate;
+  padding: 0 clamp(16px, 5%, 64px);
+  color: var(--ink);
+  background: var(--denim);
+}
+.december::before {
+  content: ""; position: absolute; z-index: -2; inset: 7px -3px -3px 5px;
+  background: var(--sky-paper); border: 1px solid #a3b8bd; transform: rotate(-.5deg);
+}
+.page {
+  position: relative; padding: clamp(27px, 4vw, 55px) clamp(4px, 2vw, 26px) clamp(32px, 5vw, 70px);
+  box-shadow: inset 11px 0 20px -25px #634e2f;
+}
+.december::after { content:""; position:absolute; z-index:-1; inset:0; background: var(--ivory); box-shadow:var(--fold); pointer-events:none; }
+.heading { position:relative; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.kicker { font: 400 clamp(1.28rem,2.2vw,1.7rem)/1.15 var(--script); color: var(--wine); margin: 0 0 8px; }
+.heading h1 { margin: 0; font: 500 clamp(3.15rem,6.5vw,6.4rem)/.83 var(--serif); letter-spacing: -.058em; }
+.heading em { font-weight: 500; }
+.dateSlip {
+  align-self: start; margin: 14px 2px 0 0; padding: 6px 10px 8px; border: 1px dashed #9e5f57;
+  background: var(--vellum); outline: 4px solid #f1dfbc;
+  box-shadow: 2px 4px 7px #36190077;
+  color: var(--wine); text-align: center; transform: rotate(5deg); position:relative;
+}
+.dateSlip span { display: block; font-size: .65rem; }
+.dateSlip time { font: 400 clamp(1.1rem,2vw,1.65rem)/1.1 var(--script); font-variant-numeric: lining-nums; white-space:nowrap; }
+.context { margin: 20px 0 0; max-width: 57ch; color: var(--pencil); font: 400 clamp(.94rem,1.4vw,1.05rem)/1.66 var(--sans); }
+.context p { margin: 0; white-space:pre-line; }
+.pair {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items:start;
+  gap: clamp(6px,2vw,26px); position: relative; isolation: isolate;
+  padding: clamp(20px,4vw,44px) clamp(4px,2vw,25px) 0; margin: 12px auto 0; max-width: 730px;
+}
+.pair::before {
+  content:""; position:absolute; z-index:-1; inset: 7% -4% 5% -4%; transform:rotate(-2deg);
+  background: var(--denim);
+  clip-path:var(--torn);
+}
+.pair :global(.polaroid) {
+  margin: 0; position: relative; width:100%; max-width:none; background:var(--ivory);
+  padding: clamp(5px, .85vw, 11px) clamp(5px,.85vw,11px) clamp(17px,2.3vw,30px);
+  box-shadow: 1px 3px 5px #40352227, 2px 10px 12px -9px #4133214d; transform:rotate(-4deg);
+}
+.pair :global(.polaroid):nth-child(even) { margin-top: 13%; transform:rotate(4deg); }
+.pair :global(.polaroid)::before {
+  content:""; position:absolute; z-index:2; pointer-events:none; left:25%; top:-7px; width:41%; height:clamp(16px,2vw,25px);
+  background-color:#9cbfcecd;
+  background-image:repeating-linear-gradient(0deg,transparent 0 5px,#f8f7ee99 5px 9px),repeating-linear-gradient(90deg,transparent 0 5px,#f8f7ee99 5px 9px);
+  transform:rotate(-8deg); clip-path:polygon(1% 2%,97% 0,100% 16%,97% 34%,100% 53%,97% 72%,100% 100%,1% 97%,3% 78%,0 62%,3% 41%,0 26%);
+}
+.pair :global(.polaroid):nth-child(even)::before {left:40%;top:-5px;transform:rotate(8deg);background-image:repeating-linear-gradient(110deg,transparent 0 3px,#ffffff44 3px 4px);}
+.pair button { display:block; position:relative; width:100%; border:0; padding:0; color:var(--ink); background:transparent; cursor:zoom-in; }
+.pair img { display:block; width:100%; height:auto; }
+.pair :global(.enlarge-mark) { position:absolute; right:0; bottom:-16px; display:flex; opacity:.64; }
+.pair button:active { transform: scale(.985); }
+.pair::after {
+  content: ""; position: absolute; pointer-events: none;
+  width: clamp(58px, 24%, 138px); aspect-ratio: 1; bottom: -1%; left: -6%;
+  background: url("/arte/canto-floral.webp") left bottom / contain no-repeat;
+  filter: drop-shadow(1px 2px 2px #411e1538);
+}
+.firstPoem { position:relative; width:fit-content; margin: clamp(23px,4vw,52px) auto 0; padding-inline: 2px; }
+.poem { margin:0; }
+.poem figcaption { color:var(--wine); font:600 clamp(1.3rem,2.5vw,1.95rem)/1.15 var(--serif); }
+.poem blockquote { margin:8px 0 0; font:400 clamp(1.38rem,2.5vw,2rem)/1.18 var(--script); white-space:pre-line; overflow-wrap:break-word; }
+.foldMark { position:absolute;width:clamp(48px,6vw,87px);bottom:75%;left:103%;color:#758a97;transform:rotate(-10deg); }
+.endNote { position:relative; isolation:isolate; max-width: 390px; width:fit-content; margin:clamp(32px,5vw,62px) 2% 0 auto; padding:19px clamp(17px,4vw,42px) 25px; transform:rotate(-1.2deg); filter:drop-shadow(0 3px 2px #60492d17); }
+.endNote::before { content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(transparent 0 24px,#a0b2bf44 24px 25px), var(--vellum);clip-path:var(--torn); }
+.paperclip { width:11px;height:30px;border:1.5px solid #787465;border-radius:8px;position:absolute;top:-10px;right:14%;transform:rotate(15deg); }
+.paperclip::after {content:"";position:absolute;right:2px;bottom:4px;width:3px;height:20px;border-left:1px solid #898576;border-radius:4px;}
+.turn { display:flex;justify-content:space-between;border-top:1px solid #ddd2bf;padding:8px 0; }
+.turn a {display:inline-flex;align-items:center;gap:9px;min-height:44px;color:var(--wine);text-decoration:none;font-size:.9rem;}
+.turn a:hover { text-decoration:underline;text-underline-offset:4px; }
+.pocket { display: grid; gap: 13px; padding: 0 clamp(5px,2vw,25px) 30px; }
+.pocket > details:last-child { background: var(--sky-paper); border-left-color: #93a586; }
+.pocket > details:last-child figure + figure { margin-top: 22px; padding-top: 15px; border-top: 1px solid #bbc4b3; }
+@media (min-width: 650px) {
+  .pocket { grid-template-columns: repeat(2,minmax(0,1fr)); align-items:start; }
+  .pocket > details:last-child { grid-column: 1/-1; }
+}
+@media (max-width:580px) {
+  .december { padding-inline: 12px; }
+  .page { padding-inline: 8px; }
+  .foldMark { width:43px;bottom:auto;top:-14px;left:auto;right:0; }
+  .dateSlip { position:absolute; top:0;right:0;margin:0;padding-inline:4px; }
+  .heading h1 { font-size:clamp(2.85rem,12vw,3.85rem); }
+  .firstPoem { margin-left:4%; }
+  .endNote { margin-right:0; }
+}
+@media (max-width:360px) {
+  .dateSlip { position: relative; margin-bottom: 0; align-self: center; }
+  .heading h1 { font-size: 2.36rem; }
+}
+@media (min-width:950px) {
+  .poem blockquote { font-size:clamp(1.35rem,1.8vw,1.6rem); }
+  .endNote { padding-inline:22px; }
+  .heading h1 br { display:none; }
+  .heading em::before { content:" "; }
+  .page { display:grid; grid-template-columns: 1fr 1fr; column-gap:20px; }
+  .heading,.context,.pair { grid-column:1/-1; }
+  .pair { width:min(100%,660px); }
+  .firstPoem { margin:46px 0 0; align-self:start; }
+  .foldMark { width:50px; left:auto;right:10%;bottom:95%; }
+  .endNote { margin:32px 0 0; align-self:end; }
+}
+

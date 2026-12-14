@@ -1,0 +1,20 @@
+.note {
+  position: relative; min-width: 0; color: var(--navy);
+  background: var(--vellum); border-left: 3px solid var(--wine);
+  box-shadow: var(--paper-shadow);
+}
+.note summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 9px 14px; min-height: 46px; list-style: none; cursor: pointer;
+  font: 400 1.53rem/1.1 var(--script); color: var(--wine);
+}
+.note summary::-webkit-details-marker { display: none; }
+.note summary::after { content: "+"; font: 400 1.2rem/1 var(--sans); transition: transform var(--quick); }
+.note[open] summary::after { transform: rotate(45deg); }
+.note summary:hover { color: #521620; }
+.note summary:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.inside { padding: 0 15px 16px; }
+.note summary span { display: inline-flex; align-items: center; gap: 9px; }
+.inside { overflow-wrap: anywhere; }
+.inside > p { margin: 2px 0 0; font: 400 .98rem/1.55 var(--sans); }
+.inside > figure { margin-top: 16px; }

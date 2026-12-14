@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="58" height="35" viewBox="0 0 58 35">
+  <defs>
+    <linearGradient id="metal" x2=".08" y2="1">
+      <stop stop-color="#492811"/><stop offset=".16" stop-color="#d4a55f"/>
+      <stop offset=".32" stop-color="#fbe6ae"/><stop offset=".46" stop-color="#b68144"/>
+      <stop offset=".7" stop-color="#84512d"/><stop offset="1" stop-color="#291707"/>
+    </linearGradient>
+    <radialGradient id="hole">
+      <stop stop-color="#0e0a05"/><stop offset=".6" stop-color="#301f17"/>
+      <stop offset=".73" stop-color="#ab7949"/><stop offset=".84" stop-color="#f7ddb0"/><stop offset="1" stop-color="#997e5b"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="7" cy="19" rx="6.4" ry="7.2" fill="url(#hole)"/>
+  <ellipse cx="51" cy="19" rx="6.4" ry="7.2" fill="url(#hole)"/>
+  <path d="M6 20C7 10 50 10 52 20" stroke="#100803" opacity=".44" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M5 19C3 6 54 6 53 19L49 20C50 13 9 13 9 20Z" fill="url(#metal)" stroke="#492b10" stroke-width=".7"/>
+  <path d="M7 15C10 9 41 9 48 13" stroke="#ffe9ba" opacity=".8" stroke-width="1.1" fill="none"/>
+</svg>

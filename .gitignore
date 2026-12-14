@@ -1,0 +1,21 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+supabase/.branches/
+supabase/.temp/
+*.log
+
+# Materiais e verificações exclusivamente locais
+docs/
+referencias/
+fotos-privadas/
+.album-local/
+output/
+.playwright*/
+test-results/
+playwright-report/
+__pycache__/
